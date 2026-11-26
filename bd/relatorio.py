@@ -152,7 +152,7 @@ table{{width:100%;border-collapse:collapse;font-size:.92rem}}td,th{{border-botto
 .ok{{background:var(--amb);color:#1a1206}}.no{{background:var(--line);color:var(--txt)}}.servido .gate button{{display:inline-block}}
 .servido .cli{{display:none}}
 </style></head><body><main>
-<p class="chip">INEMA Business Discovery · v{E(dados['versao'])}</p>
+<p class="chip">ARCKHÉ Business Discovery · v{E(dados['versao'])}</p>
 <h1>Descobertas da semana: <span>{len(ds)}</span> oportunidades auditadas</h1>
 <p class="aviso">{E(dados['aviso'])} Período dos dados: {E(dados.get('periodo') or '—')}.</p>
 <div class="kpis">

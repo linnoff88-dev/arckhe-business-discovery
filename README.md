@@ -1,4 +1,4 @@
-ï»¿# INEMA Business Discovery
+ï»¿# ARCKHÉ Business Discovery
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,17 +6,17 @@
 </div>
 
 
-[![INEMA Business Discovery](guia/assets/banner.jpg)](https://inematds.github.io/inema-business-discovery/guia/)
+[![ARCKHÉ Business Discovery](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
 ## O que êÂ©
 
-O INEMA Business Discovery êÂ© um programa aberto que lêÂª as planilhas da sua empresa (vendas, clientes, propostas, despesas e operaêÂ§êÂ£o) e aponta oportunidades: clientes que pararam de comprar, despesas que subiram demais, retrabalho, vendas que poderiam acontecer. Serve para o dono ou gestor de uma pequena ou mêÂ©dia empresa que quer decidir com prova, nêÂ£o com palpite. Cada achado vem com a conta, o grau de confianêÂ§a e um teste para confirmar. Para usar, basta Python 3 e as planilhas exportadas em CSV.
+O ARCKHÉ Business Discovery êÂ© um programa aberto que lêÂª as planilhas da sua empresa (vendas, clientes, propostas, despesas e operaêÂ§êÂ£o) e aponta oportunidades: clientes que pararam de comprar, despesas que subiram demais, retrabalho, vendas que poderiam acontecer. Serve para o dono ou gestor de uma pequena ou mêÂ©dia empresa que quer decidir com prova, nêÂ£o com palpite. Cada achado vem com a conta, o grau de confianêÂ§a e um teste para confirmar. Para usar, basta Python 3 e as planilhas exportadas em CSV.
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/inema-business-discovery/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 **LaboratêÂ³rio de descobertas para gestêÂ£o de negêÂ³cios.** Seis agentes investigam os dados da empresa, encontram oportunidades que o gestor ainda nêÂ£o viu, propêÂµem hipêÂ³teses, planejam testes com grupo de controle, conferem as contas, tentam derrubar as prêÂ³prias conclusêÂµes e guardam o que foi aprendido.
 
@@ -26,8 +26,8 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/inema-busi
 ## Em 1 minuto
 
 ```bash
-git clone https://github.com/inematds/inema-business-discovery
-cd inema-business-discovery
+git clone https://github.com/linnoff88-dev/ARCKHÉ-business-discovery
+cd ARCKHÉ-business-discovery
 python3 -m bd demo                       # empresa FICTêÂCIA, ciclo completo
 python3 -m bd servir --saida saida-demo  # painel em http://127.0.0.1:8765
 ```

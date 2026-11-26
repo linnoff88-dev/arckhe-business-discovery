@@ -1,8 +1,8 @@
-# CLAUDE.md — inema-business-discovery
+# CLAUDE.md — ARCKHÉ-business-discovery
 
-Plataforma INEMA Business Discovery: 6 agentes (Investigador, Cientista, Experimentador, Auditor, Crítico, Memória) + Validador, ciclo LOOP-R, sobre CSVs. Python puro, sem dependências.
+Plataforma ARCKHÉ Business Discovery: 6 agentes (Investigador, Cientista, Experimentador, Auditor, Crítico, Memória) + Validador, ciclo LOOP-R, sobre CSVs. Python puro, sem dependências.
 
-- Conta GitHub: `inematds`; autor e committer `inematds <inematds@gmail.com>`.
+- Conta GitHub: `linnoff88-dev`; autor e committer `linnoff88-dev <linnoff88-dev@gmail.com>`.
 - Testes: `python3 -m pytest -q` (todos devem passar antes de commit). Demo: `python3 -m bd demo`.
 - Guia em `guia/` (PT) + `guia/en/` + `guia/es/`; Pages serve da raiz da main.
 - Curso irmêo (a criar): `~/projetos/business-discovery-v72`.

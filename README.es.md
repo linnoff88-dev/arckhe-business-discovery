@@ -1,16 +1,16 @@
-# INEMA Business Discovery
+# ARCKHÉ Business Discovery
 
-[![INEMA Business Discovery](guia/assets/banner-es.jpg)](https://inematds.github.io/inema-business-discovery/guia/es/)
+[![ARCKHÉ Business Discovery](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-INEMA Business Discovery es un programa abierto que lee las planillas de tu empresa (ventas, clientes, propuestas, gastos y operación) y señala oportunidades: clientes que dejaron de comprar, gastos que subieron demasiado, retrabajo, ventas que podrían concretarse. Sirve al dueño o gerente de una pequeña o mediana empresa que quiere decidir con pruebas, no con corazonadas. Cada hallazgo viene con la cuenta, el grado de confianza y una prueba para confirmarlo. Para usarlo, basta con Python 3 y las planillas exportadas en CSV.
+ARCKHÉ Business Discovery es un programa abierto que lee las planillas de tu empresa (ventas, clientes, propuestas, gastos y operación) y señala oportunidades: clientes que dejaron de comprar, gastos que subieron demasiado, retrabajo, ventas que podrían concretarse. Sirve al dueño o gerente de una pequeña o mediana empresa que quiere decidir con pruebas, no con corazonadas. Cada hallazgo viene con la cuenta, el grado de confianza y una prueba para confirmarlo. Para usarlo, basta con Python 3 y las planillas exportadas en CSV.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/inema-business-discovery/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 **Laboratorio de descubrimientos para la gestión de negocios.** Seis agentes investigan los datos de la empresa, encuentran oportunidades que el gerente todavía no vio, proponen hipótesis, planifican pruebas con grupo de control, verifican las cuentas, intentan derribar sus propias conclusiones y guardan lo aprendido.
 
@@ -19,8 +19,8 @@ Guía completa (landing + paso a paso): **https://inematds.github.io/inema-busin
 ## En 1 minuto
 
 ```bash
-git clone https://github.com/inematds/inema-business-discovery
-cd inema-business-discovery
+git clone https://github.com/linnoff88-dev/ARCKHÉ-business-discovery
+cd ARCKHÉ-business-discovery
 python3 -m bd demo                       # empresa FICTICIA, ciclo completo
 python3 -m bd servir --saida saida-demo  # panel en http://127.0.0.1:8765
 ```

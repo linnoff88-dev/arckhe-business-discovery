@@ -42,7 +42,7 @@ def cmd_demo(a):
     saida = Path(a.saida)
     if (saida / "memoria.sqlite").exists():
         (saida / "memoria.sqlite").unlink()
-    print("== INEMA Business Discovery — DEMONSTRAÇêO com empresa FICTÍCIA ==\n")
+    print("== ARCKHÉ Business Discovery — DEMONSTRAÇêO com empresa FICTÍCIA ==\n")
     cfg = carregar_cfg(dados)
     analisar(dados, saida, cfg, usar_llm=a.llm)
     mem = Memoria(saida / "memoria.sqlite")
@@ -118,7 +118,7 @@ def cmd_exemplo(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="bd", description="INEMA Business Discovery " + __version__)
+    p = argparse.ArgumentParser(prog="bd", description="ARCKHÉ Business Discovery " + __version__)
     p.add_argument("--version", action="version", version=__version__)
     s = p.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("demo")

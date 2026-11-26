@@ -1,5 +1,5 @@
 {
-  "name": "INEMA Business Discovery — ciclo semanal",
+  "name": "ARCKHÉ Business Discovery — ciclo semanal",
   "nodes": [
     {
       "parameters": {"rule": {"interval": [{"field": "weeks", "triggerAtDay": [1], "triggerAtHour": 7}]}},
@@ -9,7 +9,7 @@
       "position": [0, 0]
     },
     {
-      "parameters": {"command": "cd /opt/inema-business-discovery && python3 -m bd analisar --dados /dados/export-semanal --saida /dados/saida"},
+      "parameters": {"command": "cd /opt/ARCKHÉ-business-discovery && python3 -m bd analisar --dados /dados/export-semanal --saida /dados/saida"},
       "name": "Rodar ciclo LOOP-R",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
