@@ -1,6 +1,6 @@
-"""Leitura dos CSVs exportados do CRM, do financeiro e da operação.
+"""Leitura dos CSVs exportados do CRM, do financeiro e da operaçêo.
 
-Primeiro piloto sem integração: o gestor exporta planilhas e aponta a pasta.
+Primeiro piloto sem integraçêo: o gestor exporta planilhas e aponta a pasta.
 Arquivos esperados (os que faltarem só desligam a frente correspondente):
 
   clientes.csv   cliente_id, nome, segmento, cidade, desde
@@ -81,7 +81,7 @@ class Base:
 def carregar(pasta: str | Path) -> Base:
     pasta = Path(pasta)
     if not pasta.is_dir():
-        raise ErroDados(f"pasta não encontrada: {pasta}")
+        raise ErroDados(f"pasta nêo encontrada: {pasta}")
     base = Base(pasta=pasta)
     for nome, obrig in ESQUEMA.items():
         arq = pasta / f"{nome}.csv"

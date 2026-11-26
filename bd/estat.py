@@ -33,7 +33,7 @@ def amostra_por_grupo(p0: float, p1: float, alfa: float = 0.05, poder: float = 0
 
 
 def _inv_phi(q: float) -> float:
-    # bisseção: suficiente para tamanho de amostra
+    # bisseçêo: suficiente para tamanho de amostra
     lo, hi = -10.0, 10.0
     for _ in range(80):
         mid = (lo + hi) / 2

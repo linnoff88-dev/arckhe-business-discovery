@@ -16,13 +16,13 @@ FRENTES = {
 ESTADOS = (
     "localizada",            # Investigador encontrou
     "auditada",              # Auditor conferiu dados e contas
-    "reprovada_auditoria",   # Auditor achou erro: não segue
-    "aguardando_aprovacao",  # ação sensível: precisa de um humano
+    "reprovada_auditoria",   # Auditor achou erro: nêo segue
+    "aguardando_aprovacao",  # açêo sensível: precisa de um humano
     "aprovada",              # humano aprovou o teste
     "rejeitada",             # humano recusou
     "em_teste",              # experimento rodando
     "validada",              # resultado incremental confirmado
-    "descartada",            # teste não confirmou: volta, sem promover
+    "descartada",            # teste nêo confirmou: volta, sem promover
 )
 
 
@@ -53,9 +53,9 @@ class Descoberta:
     calculo: Calculo
     premissas: list[str]
     confianca: float              # 0 a 1
-    custo_estimado: float         # R$ para executar a intervenção
+    custo_estimado: float         # R$ para executar a intervençêo
     risco: str                    # baixo | medio | alto
-    acao_tipo: str                # tipo de ação, para o portão de aprovação
+    acao_tipo: str                # tipo de açêo, para o portêo de aprovaçêo
     proximos_passos: list[str]
     alvo_ids: list[str] = field(default_factory=list)  # clientes/itens envolvidos
     intervencoes: list[str] = field(default_factory=list)

@@ -50,15 +50,15 @@ def validar(mem: Memoria, did: str, caminho: str | Path, cfg: dict, autor: str =
     contrib_incremental = round(incremental_receita * margem - custo, 2)
     _, p = z_duas_proporcoes(sum(r["converteu"] for r in t), len(t), sum(r["converteu"] for r in c), len(c))
     n_total = max(len(d.alvo_ids), 1)
-    estimado = round(d.impacto * len(t) / n_total, 2)  # previsão proporcional ao grupo de teste
+    estimado = round(d.impacto * len(t) / n_total, 2)  # previsêo proporcional ao grupo de teste
     precisao = round(max(0.0, 1 - abs(estimado - contrib_incremental) / estimado), 3) if estimado else None
     promovida = p < cfg["alfa_validacao"] and contrib_incremental > 0
     vencedora = (d.competicao or {}).get("vencedora", "")
-    estrategia = vencedora.split("—")[-1].strip() if vencedora else "não informada"
-    texto = (f"{estrategia}: conversão {conv_t:.0%} no teste contra {conv_c:.0%} no controle; "
-             f"contribuição incremental {brl(contrib_incremental)} (prevista {brl(estimado)}); p = {p:.3f}. "
+    estrategia = vencedora.split("—")[-1].strip() if vencedora else "nêo informada"
+    texto = (f"{estrategia}: conversêo {conv_t:.0%} no teste contra {conv_c:.0%} no controle; "
+             f"contribuiçêo incremental {brl(contrib_incremental)} (prevista {brl(estimado)}); p = {p:.3f}. "
              + ("PROMOVIDA: entra como estratégia validada." if promovida
-                else "NÃO PROMOVIDA: o efeito não se separou do acaso ou não pagou o custo."))
+                else "NêO PROMOVIDA: o efeito nêo se separou do acaso ou nêo pagou o custo."))
     mem.registrar_licao(descoberta_id=did, frente=d.frente, estrategia=estrategia, estimado=estimado,
                         observado=contrib_incremental, precisao=precisao, p_valor=round(p, 4),
                         promovida=promovida, texto=texto)

@@ -1,10 +1,10 @@
 """Linha de comando: python3 -m bd <comando>
 
-  demo                         empresa fictícia → ciclo completo (análise, aprovação, teste simulado, validação)
+  demo                         empresa fictícia → ciclo completo (análise, aprovaçêo, teste simulado, validaçêo)
   exemplo PASTA                gera os CSVs fictícios em PASTA
   analisar --dados D --saida S roda o ciclo LOOP-R sobre os seus CSVs
   listar --saida S             mostra as descobertas e o estado de cada uma
-  aprovar ID --por NOME        portão humano: libera o teste
+  aprovar ID --por NOME        portêo humano: libera o teste
   rejeitar ID --por NOME
   validar ID --resultados CSV  compara previsto × medido (teste vs controle) e atualiza a memória
   memoria --saida S            métricas, lições e trilha de decisões
@@ -42,26 +42,26 @@ def cmd_demo(a):
     saida = Path(a.saida)
     if (saida / "memoria.sqlite").exists():
         (saida / "memoria.sqlite").unlink()
-    print("== INEMA Business Discovery — DEMONSTRAÇÃO com empresa FICTÍCIA ==\n")
+    print("== INEMA Business Discovery — DEMONSTRAÇêO com empresa FICTÍCIA ==\n")
     cfg = carregar_cfg(dados)
     analisar(dados, saida, cfg, usar_llm=a.llm)
     mem = Memoria(saida / "memoria.sqlite")
     d = mem.obter("RP-REATIVACAO")
     e = d.calculo.entradas
-    print("\nExemplo do documento (recuperação de clientes):")
+    print("\nExemplo do documento (recuperaçêo de clientes):")
     print(f"  {e['clientes']:.0f} clientes × {e['conversao']:.0%} × {brl(e['ticket'])} = receita potencial "
           f"{brl(e['clientes'] * e['conversao'] * e['ticket'])}")
-    print(f"  × margem {e['margem']:.0%} = contribuição potencial {brl(d.impacto)}")
-    print(f"  Competição: {d.competicao['vencedora']} venceu a avaliação às cegas")
-    print(f"\nPortão humano: {d.id} está '{d.estado}'. Na demo, o 'Gestor (demo)' aprova o teste.")
-    aprovar(mem, d.id, "Gestor (demo)", "aprovado na demonstração")
+    print(f"  × margem {e['margem']:.0%} = contribuiçêo potencial {brl(d.impacto)}")
+    print(f"  Competiçêo: {d.competicao['vencedora']} venceu a avaliaçêo às cegas")
+    print(f"\nPortêo humano: {d.id} está '{d.estado}'. Na demo, o 'Gestor (demo)' aprova o teste.")
+    aprovar(mem, d.id, "Gestor (demo)", "aprovado na demonstraçêo")
     res = simular_resultados(saida / "planos" / f"{d.id}-grupos.csv", saida / "resultados-SIMULADOS.csv")
-    print(f"Teste SIMULADO (não é dado real) gravado em {res}")
+    print(f"Teste SIMULADO (nêo é dado real) gravado em {res}")
     r = validar(mem, d.id, res, cfg, autor="Validador")
-    print(f"\nValidador: conversão teste {r['conversao_teste']:.0%} × controle {r['conversao_controle']:.0%}, "
+    print(f"\nValidador: conversêo teste {r['conversao_teste']:.0%} × controle {r['conversao_controle']:.0%}, "
           f"p = {r['p_valor']}")
-    print(f"  contribuição incremental {brl(r['contribuicao_incremental'])} "
-          f"(previsto p/ o grupo {brl(r['previsto_para_o_grupo'])}, precisão {r['precisao']:.0%})")
+    print(f"  contribuiçêo incremental {brl(r['contribuicao_incremental'])} "
+          f"(previsto p/ o grupo {brl(r['previsto_para_o_grupo'])}, precisêo {r['precisao']:.0%})")
     print(f"  {r['licao']}")
     exportar(mem, saida, cfg)
     print(f"\nMétricas: {json.dumps(mem.metricas(), ensure_ascii=False)}")
@@ -124,7 +124,7 @@ def main(argv=None):
     x = s.add_parser("demo")
     x.add_argument("--dados", default="exemplos/empresa-ficticia")
     x.add_argument("--saida", default="saida-demo")
-    x.add_argument("--llm", action="store_true", help="narrativa pelo provedor do config (padrão: nenhum)")
+    x.add_argument("--llm", action="store_true", help="narrativa pelo provedor do config (padrêo: nenhum)")
     x.set_defaults(f=cmd_demo)
     x = s.add_parser("exemplo")
     x.add_argument("pasta")

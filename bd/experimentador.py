@@ -39,7 +39,7 @@ class Experimentador:
                 "tipo": "teste controlado (A/B com grupo de controle)",
                 "grupo_teste": teste,
                 "grupo_controle": controle,
-                "metrica": "contribuição incremental por cliente (teste − controle) em 30 dias",
+                "metrica": "contribuiçêo incremental por cliente (teste − controle) em 30 dias",
                 "conversao_esperada": conv,
                 "retorno_natural_premissa": RETORNO_NATURAL,
                 "amostra_necessaria_por_grupo": precisa,
@@ -48,10 +48,10 @@ class Experimentador:
             if not plano["suficiente"]:
                 plano["aviso"] = (f"cada grupo tem {min(len(teste), len(controle))} clientes; para separar "
                                   f"{conv:.0%} de {RETORNO_NATURAL:.0%} com 80% de poder seriam {precisa}. "
-                                  "O resultado será indicativo, não prova.")
+                                  "O resultado será indicativo, nêo prova.")
         else:
             plano.update({
-                "tipo": "antes e depois com período de comparação",
+                "tipo": "antes e depois com período de comparaçêo",
                 "metrica": "valor mensal antes × depois, mesmo mês do ano anterior como referência",
             })
         d.plano_teste = plano
