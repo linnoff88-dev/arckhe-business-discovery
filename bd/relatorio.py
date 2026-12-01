@@ -126,7 +126,7 @@ def gerar_html(dados: dict) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{{--bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--ok:#4ade80;--bad:#f87171}}
+:root{{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#FACC15;--ok:#4ade80;--bad:#f87171}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}}
 main{{max-width:1160px;margin:0 auto;padding:32px 16px 80px}}h1,h2,h3{{font-family:Sora,Inter,sans-serif;line-height:1.25}}
 h1{{font-size:2rem;margin:.2em 0}}h1 span{{color:var(--amb)}}h2{{margin-top:2.4em;font-size:1.35rem}}
