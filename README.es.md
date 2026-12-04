@@ -1,6 +1,6 @@
 # ARCKHÉ Business Discovery
 
-[![ARCKHÉ Business Discovery](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-/guia/es/)
+[![ARCKHÉ Business Discovery](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/)](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ ARCKHÉ Business Discovery es un programa abierto que lee las planillas de tu em
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-business-discovery/guia/es/**
 
 **Laboratorio de descubrimientos para la gestión de negocios.** Seis agentes investigan los datos de la empresa, encuentran oportunidades que el gerente todavía no vio, proponen hipótesis, planifican pruebas con grupo de control, verifican las cuentas, intentan derribar sus propias conclusiones y guardan lo aprendido.
 

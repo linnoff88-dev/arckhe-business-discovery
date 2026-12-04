@@ -92,14 +92,14 @@ def test_auditor_pega_conta_errada(empresa):
     d.calculo.resultado += 1000
     Auditor(carregar(empresa)).auditar(d)
     assert d.estado == "reprovada_auditoria"
-    assert "conta nêo fecha" in d.auditoria["falhas"][0]
+    assert "conta não fecha" in d.auditoria["falhas"][0]
 
 
 def test_auditor_pega_alvo_inexistente(empresa):
     d = Investigador(carregar(empresa), cfg_de(empresa)).reativacao()
     d.alvo_ids.append("C9999")
     Auditor(carregar(empresa)).auditar(d)
-    assert any("nêo existem" in f for f in d.auditoria["falhas"])
+    assert any("não existem" in f for f in d.auditoria["falhas"])
 
 
 def test_expressao_insegura_bloqueada():
@@ -108,11 +108,11 @@ def test_expressao_insegura_bloqueada():
     assert avaliar("a * b - c / 2", {"a": 2, "b": 3, "c": 4}) == 4
 
 
-# ---------- cientista: competiçêo às cegas ----------
+# ---------- cientista: competição às cegas ----------
 def test_avaliacao_cega_sem_autoria(rodada):
     d = _mem(rodada).obter("RP-REATIVACAO")
     cegas = json.dumps(d.competicao["avaliacao_cega"], ensure_ascii=False)
-    assert "Agente" not in cegas and "Recuperaçêo" not in cegas
+    assert "Agente" not in cegas and "Recuperação" not in cegas
     assert len(d.competicao["propostas"]) == 3
     assert d.competicao["vencedora"] in d.competicao["revelacao"].values()
 
@@ -156,7 +156,7 @@ def test_trilha_registra_quem_aprovou(rodada):
 
 def test_decisao_humana_sobrevive_nova_analise(empresa, rodada):
     m = _mem(rodada)
-    rejeitar(m, "DE-SOBREPOSICAO", "Joêo")
+    rejeitar(m, "DE-SOBREPOSICAO", "João")
     m.fechar()
     analisar(empresa, rodada, cfg_de(empresa), log=lambda *_: None)
     assert _mem(rodada).obter("DE-SOBREPOSICAO").estado == "rejeitada"
@@ -174,7 +174,7 @@ def test_validacao_promove_e_reforca(empresa, rodada, tmp_path):
     vencedora = m.obter("RP-REATIVACAO").competicao["vencedora"].split("—")[-1].strip()
     assert vencedora in m.estrategias_validadas("receita_perdida")
     m.fechar()
-    # próximo ciclo: a estratégia validada ganha bônus na competiçêo
+    # próximo ciclo: a estratégia validada ganha bônus na competição
     analisar(empresa, rodada, cfg_de(empresa), log=lambda *_: None)
     d = _mem(rodada).obter("RP-PROPOSTAS")  # mesma frente
     assert any(c["bonus"] for c in d.competicao["avaliacao_cega"])

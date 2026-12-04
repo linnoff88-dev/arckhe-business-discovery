@@ -1,7 +1,7 @@
 """Agente Memória — LOOP-R: Reforçar.
 
 Guarda execuções, descobertas, cada mudança de estado (quem, quando, por quê) e
-as lições. Só uma estratégia que passou na validaçêo vira "promovida" e ganha
+as lições. Só uma estratégia que passou na validação vira "promovida" e ganha
 peso nas próximas competições. O resto fica registrado como descartado.
 """
 from __future__ import annotations
@@ -88,7 +88,7 @@ class Memoria:
     def mudar_estado(self, did: str, estado: str, autor: str, detalhe: str = "") -> Descoberta:
         d = self.obter(did)
         if d is None:
-            raise KeyError(f"descoberta nêo encontrada: {did}")
+            raise KeyError(f"descoberta não encontrada: {did}")
         de = d.estado
         d.estado = estado
         self.salvar(d)

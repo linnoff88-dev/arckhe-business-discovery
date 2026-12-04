@@ -1,4 +1,4 @@
-"""Relatório HTML (abre direto no navegador; com `bd servir` ganha botões de aprovaçêo)."""
+"""Relatório HTML (abre direto no navegador; com `bd servir` ganha botões de aprovação)."""
 from __future__ import annotations
 
 import html
@@ -10,7 +10,7 @@ E = lambda s: html.escape(str(s))  # noqa: E731
 
 ESTADO_ROTULO = {
     "localizada": "Localizada", "auditada": "Auditada", "reprovada_auditoria": "Reprovada na auditoria",
-    "aguardando_aprovacao": "Aguarda aprovaçêo humana", "aprovada": "Aprovada para teste",
+    "aguardando_aprovacao": "Aguarda aprovação humana", "aprovada": "Aprovada para teste",
     "rejeitada": "Rejeitada pelo gestor", "em_teste": "Em teste", "validada": "Validada (promovida)",
     "descartada": "Descartada pelo teste",
 }
@@ -64,7 +64,7 @@ def _card(d) -> str:
     cen = pt.get("cenarios", {})
     botoes = ""
     if est == "aguardando_aprovacao":
-        botoes = (f'<div class="gate"><span>Açêo do tipo <b>{E(d["acao_tipo"])}</b>: só anda com aprovaçêo.</span>'
+        botoes = (f'<div class="gate"><span>Ação do tipo <b>{E(d["acao_tipo"])}</b>: só anda com aprovação.</span>'
                   f'<button class="ok" data-acao="aprovar" data-id="{E(d["id"])}">Aprovar teste</button>'
                   f'<button class="no" data-acao="rejeitar" data-id="{E(d["id"])}">Rejeitar</button>'
                   f'<code class="cli">python3 -m bd aprovar {E(d["id"])} --por "seu nome"</code></div>')
@@ -97,7 +97,7 @@ def _card(d) -> str:
     <p>Explicações alternativas a descartar:</p><ul>{li(d['explicacoes_alternativas'])}</ul>
   </details>
   <details><summary>Agentes competindo: {E(comp.get('vencedora', ''))} venceu</summary>
-    <p class="meta">Avaliaçêo às cegas — {E(comp.get('criterio', ''))}. A autoria só aparece depois da nota.</p>
+    <p class="meta">Avaliação às cegas — {E(comp.get('criterio', ''))}. A autoria só aparece depois da nota.</p>
     <table><tr><th>Proposta</th><th>Líquido</th><th>Risco</th><th>Nota</th><th>Autor revelado</th></tr>{cegas}</table>
   </details>
   <details><summary>Experimentador: cenários e teste</summary>
@@ -114,7 +114,7 @@ def gerar_html(dados: dict) -> str:
     total = sum(d["impacto"] for d in ds if d["estado"] != "reprovada_auditoria")
     licoes = "".join(
         f"<tr><td>{E(x['descoberta_id'])}</td><td>{E(x['estrategia'])}</td><td>{E(brl(x['estimado']))}</td>"
-        f"<td>{E(brl(x['observado']))}</td><td>{E(x['p_valor'])}</td><td>{'sim' if x['promovida'] else 'nêo'}</td></tr>"
+        f"<td>{E(brl(x['observado']))}</td><td>{E(x['p_valor'])}</td><td>{'sim' if x['promovida'] else 'não'}</td></tr>"
         for x in dados.get("licoes", [])) or '<tr><td colspan="6">Nenhum teste validado ainda.</td></tr>'
     eventos = "".join(f"<li><code>{E(e['quando'])}</code> {E(e['descoberta_id'])} — {E(e['tipo'])} por {E(e['autor'])}"
                       f"{(': ' + E(e['detalhe'])) if e['detalhe'] and e['tipo'] != 'analise' else ''}</li>"
@@ -157,17 +157,17 @@ table{{width:100%;border-collapse:collapse;font-size:.92rem}}td,th{{border-botto
 <p class="aviso">{E(dados['aviso'])} Período dos dados: {E(dados.get('periodo') or '—')}.</p>
 <div class="kpis">
  <div><small>Impacto estimado total</small><b>{E(brl(total))}</b></div>
- <div><small>Aguardando aprovaçêo</small><b>{sum(d['estado'] == 'aguardando_aprovacao' for d in ds)}</b></div>
+ <div><small>Aguardando aprovação</small><b>{sum(d['estado'] == 'aguardando_aprovacao' for d in ds)}</b></div>
  <div><small>Oportunidades validadas</small><b>{m['oportunidades_validadas']}</b></div>
  <div><small>Impacto incremental medido</small><b>{E(brl(m['impacto_incremental']))}</b></div>
- <div><small>Precisêo das hipóteses</small><b>{E(f"{prec:.0%}" if prec is not None else "—")}</b></div>
+ <div><small>Precisão das hipóteses</small><b>{E(f"{prec:.0%}" if prec is not None else "—")}</b></div>
 </div>
 <h2>Impacto estimado por frente</h2>{_barras(ds)}
 <h2>Descobertas por prioridade</h2>
 {''.join(_card(d) for d in ds)}
 <h2>Memória: o que os testes ensinaram</h2>
 <div class="overflow"><table><tr><th>Descoberta</th><th>Estratégia</th><th>Previsto</th><th>Medido (incremental)</th><th>p</th><th>Promovida</th></tr>{licoes}</table></div>
-<h2>Trilha de decisões</h2><ul>{eventos or '<li>Nenhuma decisêo humana registrada.</li>'}</ul>
+<h2>Trilha de decisões</h2><ul>{eventos or '<li>Nenhuma decisão humana registrada.</li>'}</ul>
 </main>
 <script>
 fetch('/api/ping').then(r=>{{if(r.ok)document.body.classList.add('servido')}}).catch(()=>{{}});

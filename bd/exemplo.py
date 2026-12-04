@@ -1,8 +1,8 @@
-"""Empresa FICTÍCIA para demonstraçêo e testes.
+"""Empresa FICTÍCIA para demonstração e testes.
 
-Todos os nomes e números sêo inventados. O cenário de reativaçêo reproduz o
-exemplo ilustrativo do documento de visêo (120 clientes inativos, 40 de alta
-frequência, ticket médio R$ 3.500, margem 30%) — nêo é resultado observado.
+Todos os nomes e números são inventados. O cenário de reativação reproduz o
+exemplo ilustrativo do documento de visão (120 clientes inativos, 40 de alta
+frequência, ticket médio R$ 3.500, margem 30%) — não é resultado observado.
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ PRODUTOS = [
     # id, nome, categoria, preco, custo
     ("P01", "Pacote de serviços", "Serviço", 3500, 2450),
     ("P02", "Licença anual", "Software", 1800, 1080),
-    ("P03", "Instalaçêo", "Serviço", 1200, 780),
-    ("P04", "Manutençêo anual", "Serviço", 2200, 1320),
+    ("P03", "Instalação", "Serviço", 1200, 780),
+    ("P04", "Manutenção anual", "Serviço", 2200, 1320),
     ("P05", "Treinamento", "Serviço", 900, 540),
     ("P06", "Sensor industrial", "Hardware", 650, 600),
     ("P07", "Cabo e conectores", "Hardware", 120, 110),
@@ -123,9 +123,9 @@ def gerar(pasta: str | Path, semente: int = 2026) -> Path:
         desp.append([(d + timedelta(days=12)).isoformat(), "Diversos", "Material", f"{rnd.randint(200, 900):.2f}", "nao", ""])
     _w(pasta / "despesas.csv", ["data", "fornecedor", "categoria", "valor", "recorrente", "contrato_fim"], desp)
 
-    # operaçêo: a separaçêo concentra o retrabalho
+    # operação: a separação concentra o retrabalho
     ops = []
-    etapas = [("Orçamento", 1.5, 0.05), ("Separaçêo", 2.0, 0.22), ("Instalaçêo", 4.0, 0.06), ("Faturamento", 0.8, 0.03)]
+    etapas = [("Orçamento", 1.5, 0.05), ("Separação", 2.0, 0.22), ("Instalação", 4.0, 0.06), ("Faturamento", 0.8, 0.03)]
     for i in range(150):
         d = REF - timedelta(days=rnd.randint(0, 180))
         for etapa, h, prob in etapas:
@@ -134,7 +134,7 @@ def gerar(pasta: str | Path, semente: int = 2026) -> Path:
     _w(pasta / "operacao.csv", ["pedido_id", "data", "etapa", "horas", "retrabalho"], ops)
 
     (pasta / "config.json").write_text(json.dumps({
-        "_leia": "Empresa FICTÍCIA. Margem e conversões sêo premissas do exemplo do documento de visêo.",
+        "_leia": "Empresa FICTÍCIA. Margem e conversões são premissas do exemplo do documento de visão.",
         "data_referencia": REF.isoformat(),
         "margem_contribuicao": 0.30,
         "conversao_reativacao": 0.20,
@@ -147,7 +147,7 @@ def gerar(pasta: str | Path, semente: int = 2026) -> Path:
 
 def simular_resultados(grupos_csv: str | Path, saida: str | Path, conv_teste=0.22, conv_controle=0.05,
                        ticket=3500.0, semente: int = 11) -> Path:
-    """Resultado SIMULADO de um teste, para demonstrar o Validador. Nêo é dado real."""
+    """Resultado SIMULADO de um teste, para demonstrar o Validador. Não é dado real."""
     rnd = random.Random(semente)
     linhas = list(csv.DictReader(open(grupos_csv, encoding="utf-8")))
     out = []

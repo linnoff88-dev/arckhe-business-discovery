@@ -1,7 +1,7 @@
 """Agente Investigador — LOOP-R: Localizar.
 
 Varre as cinco frentes de descoberta e devolve descobertas com evidência e conta
-reproduzível. Nêo usa modelo de linguagem: tudo aqui é cálculo sobre os dados,
+reproduzível. Não usa modelo de linguagem: tudo aqui é cálculo sobre os dados,
 para que o Auditor possa refazer cada número.
 """
 from __future__ import annotations
@@ -108,33 +108,33 @@ class Investigador:
             id="RP-REATIVACAO",
             frente="receita_perdida",
             titulo=f"{n} clientes pararam de comprar — {len(alta)} eram de alta frequência",
-            resumo=(f"{n} clientes com 2 ou mais compras nêo compram há mais de {self.cfg['dias_inativo']} dias. "
-                    f"Uma campanha de reativaçêo pode trazer de volta {_brl(receita)} em receita "
-                    f"e {_brl(contrib)} de contribuiçêo, se a premissa de {_pct(conv)} de retorno se confirmar."),
+            resumo=(f"{n} clientes com 2 ou mais compras não compram há mais de {self.cfg['dias_inativo']} dias. "
+                    f"Uma campanha de reativação pode trazer de volta {_brl(receita)} em receita "
+                    f"e {_brl(contrib)} de contribuição, se a premissa de {_pct(conv)} de retorno se confirmar."),
             evidencias=[
                 f"{n} clientes inativos (última compra antes de {limite.isoformat()})",
                 f"{len(alta)} deles compravam {self.cfg['compras_ano_alta_frequencia']} ou mais vezes por ano",
                 f"ticket médio histórico desses clientes: {_brl(ticket)}",
-                f"margem de contribuiçêo: {_pct(self.margem)} ({self.margem_origem})",
+                f"margem de contribuição: {_pct(self.margem)} ({self.margem_origem})",
             ],
             origem_dados=["vendas.csv", "produtos.csv", "clientes.csv"],
             periodo=self.periodo_txt,
-            hipotese="Uma campanha de reativaçêo personalizada recupera parte da receita desses clientes.",
+            hipotese="Uma campanha de reativação personalizada recupera parte da receita desses clientes.",
             calculo=Calculo(
-                formula="contribuiçêo = clientes abordados × conversêo × ticket médio × margem",
+                formula="contribuição = clientes abordados × conversão × ticket médio × margem",
                 expressao="clientes * conversao * ticket * margem",
                 entradas={"clientes": n, "conversao": conv, "ticket": ticket, "margem": self.margem},
                 resultado=contrib,
             ),
-            premissas=[f"conversêo de {_pct(conv)} é PREMISSA (nêo observada)",
-                       "nêo inclui custo de campanha nem impostos adicionais"],
+            premissas=[f"conversão de {_pct(conv)} é PREMISSA (não observada)",
+                       "não inclui custo de campanha nem impostos adicionais"],
             confianca=0.6,
             custo_estimado=round(n * self.cfg["custo_contato_cliente"], 2),
             risco="baixo",
             acao_tipo="contato_comercial",
-            proximos_passos=["Separar grupo de controle (metade nêo recebe contato)",
+            proximos_passos=["Separar grupo de controle (metade não recebe contato)",
                              "Aprovar o roteiro de contato",
-                             "Medir a contribuiçêo incremental em 30 dias"],
+                             "Medir a contribuição incremental em 30 dias"],
             alvo_ids=sorted(inativos),
         )
 
@@ -152,7 +152,7 @@ class Investigador:
             id="RP-PROPOSTAS",
             frente="receita_perdida",
             titulo=f"{len(abertas)} propostas abertas sem contato há mais de {self.cfg['dias_proposta_esquecida']} dias",
-            resumo=f"{_brl(total)} em propostas paradas no CRM. Retomar o contato pode render {_brl(contrib)} de contribuiçêo.",
+            resumo=f"{_brl(total)} em propostas paradas no CRM. Retomar o contato pode render {_brl(contrib)} de contribuição.",
             evidencias=[f"{len(abertas)} propostas com status 'aberta' e último contato antes de {limite.isoformat()}",
                         f"valor somado: {_brl(total)}",
                         f"maior proposta: {_brl(max(p['valor'] for p in abertas))}"],
@@ -160,7 +160,7 @@ class Investigador:
             periodo=self.periodo_txt,
             hipotese="Parte das propostas esquecidas ainda fecha se o vendedor retomar o contato.",
             calculo=Calculo(
-                formula="contribuiçêo = valor em aberto × chance de fechar × margem",
+                formula="contribuição = valor em aberto × chance de fechar × margem",
                 expressao="valor_aberto * conversao * margem",
                 entradas={"valor_aberto": total, "conversao": conv, "margem": self.margem},
                 resultado=contrib,
@@ -206,14 +206,14 @@ class Investigador:
             evidencias=[f"{f} ({c}): de {_brl(b)} para {_brl(a)} por mês (+{_pct(a / b - 1)})" for f, c, b, a in achados],
             origem_dados=["despesas.csv"],
             periodo=self.periodo_txt,
-            hipotese="Os aumentos nêo acompanham o mercado e podem ser renegociados.",
+            hipotese="Os aumentos não acompanham o mercado e podem ser renegociados.",
             calculo=Calculo(
                 formula="economia anual = aumento mensal somado × 12",
                 expressao="aumento_mensal * meses",
                 entradas={"aumento_mensal": diferenca_mensal, "meses": 12},
                 resultado=anual,
             ),
-            premissas=["supõe recuperar o valor anterior; parte do aumento pode ser inflaçêo legítima"],
+            premissas=["supõe recuperar o valor anterior; parte do aumento pode ser inflação legítima"],
             confianca=0.75,
             custo_estimado=round(len(achados) * 2 * self.cfg["custo_hora"], 2),
             risco="baixo",
@@ -278,7 +278,7 @@ class Investigador:
         return Descoberta(
             id="RA-INTERVALO",
             frente="risco_abandono",
-            titulo=f"{len(em_risco)} clientes ativos estêo demorando mais que o normal para voltar",
+            titulo=f"{len(em_risco)} clientes ativos estão demorando mais que o normal para voltar",
             resumo=(f"Esses clientes ainda compram, mas o intervalo atual passou de {fator}× o intervalo típico deles. "
                     f"Juntos faturaram {_brl(receita_anual)} nos últimos 12 meses."),
             evidencias=[f"{len(em_risco)} clientes com intervalo atual > {fator}× o intervalo mediano",
@@ -287,7 +287,7 @@ class Investigador:
             periodo=self.periodo_txt,
             hipotese="Um contato preventivo agora evita que esses clientes virem inativos.",
             calculo=Calculo(
-                formula="contribuiçêo em risco = receita 12 meses × chance de perder × margem",
+                formula="contribuição em risco = receita 12 meses × chance de perder × margem",
                 expressao="receita_anual * prob_perda * margem",
                 entradas={"receita_anual": receita_anual, "prob_perda": prob, "margem": self.margem},
                 resultado=contrib,
@@ -327,19 +327,19 @@ class Investigador:
             id="OP-RETRABALHO",
             frente="ineficiencia_operacional",
             titulo=f"A etapa '{etapa}' concentra o retrabalho: {_pct(st['re_n'] / st['n'])} dos pedidos voltam",
-            resumo=f"Sêo {horas_ano:.0f} horas por ano refazendo trabalho em '{etapa}'. Cortar metade economiza {_brl(economia)}.",
+            resumo=f"São {horas_ano:.0f} horas por ano refazendo trabalho em '{etapa}'. Cortar metade economiza {_brl(economia)}.",
             evidencias=[f"'{etapa}': {st['re_n']} de {st['n']} registros com retrabalho ({st['re_horas']:.0f} h no período)",
                         f"gargalo de tempo: '{gargalo[0]}' com {gargalo[1]['horas'] / gargalo[1]['n']:.1f} h por pedido"],
             origem_dados=["operacao.csv"],
             periodo=f"{min(datas).isoformat()} a {max(datas).isoformat()}",
-            hipotese=f"Uma checagem padronizada (ou automaçêo) antes de '{etapa}' reduz o retrabalho pela metade.",
+            hipotese=f"Uma checagem padronizada (ou automação) antes de '{etapa}' reduz o retrabalho pela metade.",
             calculo=Calculo(
-                formula="economia anual = horas de retrabalho/ano × custo da hora × reduçêo esperada",
+                formula="economia anual = horas de retrabalho/ano × custo da hora × redução esperada",
                 expressao="horas_ano * custo_hora * reducao",
                 entradas={"horas_ano": horas_ano, "custo_hora": self.cfg["custo_hora"], "reducao": reducao},
                 resultado=economia,
             ),
-            premissas=[f"reduçêo de {_pct(reducao)} e custo de {_brl(self.cfg['custo_hora'])}/h sêo PREMISSAS"],
+            premissas=[f"redução de {_pct(reducao)} e custo de {_brl(self.cfg['custo_hora'])}/h são PREMISSAS"],
             confianca=0.55,
             custo_estimado=round(16 * self.cfg["custo_hora"], 2),
             risco="medio",
@@ -374,7 +374,7 @@ class Investigador:
             return None
         a, b, lift, ab = melhor
         prods = {p["produto_id"]: p for p in self.base["produtos"]}
-        # quem compra o mais popular dos dois e ainda nêo compra o outro
+        # quem compra o mais popular dos dois e ainda não compra o outro
         ancora, alvo = (a, b) if cont[a] >= cont[b] else (b, a)
         alvos = sorted(c for c, ps in por_cli.items() if ancora in ps and alvo not in ps)
         preco = prods.get(alvo, {}).get("preco") or mean(v["valor"] for v in self.base["vendas"] if v["produto_id"] == alvo)
@@ -384,7 +384,7 @@ class Investigador:
         return Descoberta(
             id="OC-VENDA-CASADA",
             frente="oportunidade_comercial",
-            titulo=f"Quem compra '{nome(ancora)}' tende a levar '{nome(alvo)}' — {len(alvos)} clientes ainda nêo levaram",
+            titulo=f"Quem compra '{nome(ancora)}' tende a levar '{nome(alvo)}' — {len(alvos)} clientes ainda não levaram",
             resumo=f"Os dois aparecem juntos {lift:.1f}× mais que o acaso. Oferecer o complemento pode render {_brl(contrib)}.",
             evidencias=[f"{ab} clientes compram os dois (lift {lift:.2f})",
                         f"{len(alvos)} clientes compram '{nome(ancora)}' e nunca compraram '{nome(alvo)}'",
@@ -393,12 +393,12 @@ class Investigador:
             periodo=self.periodo_txt,
             hipotese=f"Oferecer '{nome(alvo)}' a quem já compra '{nome(ancora)}' converte melhor que oferta genérica.",
             calculo=Calculo(
-                formula="contribuiçêo = clientes-alvo × conversêo × preço × margem",
+                formula="contribuição = clientes-alvo × conversão × preço × margem",
                 expressao="clientes * conversao * preco * margem",
                 entradas={"clientes": len(alvos), "conversao": conv, "preco": round(preco, 2), "margem": self.margem},
                 resultado=contrib,
             ),
-            premissas=[f"conversêo de {_pct(conv)} é PREMISSA", "correlaçêo de compra nêo prova causa"],
+            premissas=[f"conversão de {_pct(conv)} é PREMISSA", "correlação de compra não prova causa"],
             confianca=0.45,
             custo_estimado=round(len(alvos) * self.cfg["custo_contato_cliente"] * 0.4, 2),
             risco="baixo",
@@ -442,11 +442,11 @@ class Investigador:
                 entradas={"volume": volume, "ajuste": ajuste, "perda": perda_volume, "margem_baixa": margem_baixa},
                 resultado=ganho,
             ),
-            premissas=[f"reajuste de {_pct(ajuste)} e perda de volume de {_pct(perda_volume)} sêo PREMISSAS"],
+            premissas=[f"reajuste de {_pct(ajuste)} e perda de volume de {_pct(perda_volume)} são PREMISSAS"],
             confianca=0.4,
             custo_estimado=round(8 * self.cfg["custo_hora"], 2),
             risco="alto",
             acao_tipo="preco",
-            proximos_passos=["Testar o novo preço em uma regiêo ou canal", "Acompanhar volume semanal"],
+            proximos_passos=["Testar o novo preço em uma região ou canal", "Acompanhar volume semanal"],
             alvo_ids=sorted(p["produto_id"] for p in baixos),
         )

@@ -1,11 +1,11 @@
 """Ciclo LOOP-R completo sobre uma pasta de dados.
 
-Localizar (Investigador) → Propor (Cientista + competiçêo) → Operar/planejar
+Localizar (Investigador) → Propor (Cientista + competição) → Operar/planejar
 (Experimentador) → conferir (Auditor) → refutar (Crítico) → priorizar →
-portêo humano → [teste real] → Observar (Validador) → Reforçar (Memória).
+portão humano → [teste real] → Observar (Validador) → Reforçar (Memória).
 
 Quem faz nunca é quem avalia: o Investigador calcula, o Auditor refaz a conta,
-o Crítico ataca, e um humano aprova toda açêo sensível.
+o Crítico ataca, e um humano aprova toda ação sensível.
 """
 from __future__ import annotations
 
@@ -47,10 +47,10 @@ def analisar(pasta_dados, saida, cfg=None, usar_llm: bool = False, log=print) ->
 
     cientista, exp, aud, crit = Cientista(mem), Experimentador(cfg), Auditor(base), Critico(base)
     for d in achados:
-        cientista.propor(d)        # P: hipóteses + competiçêo A/B/C às cegas
+        cientista.propor(d)        # P: hipóteses + competição A/B/C às cegas
         exp.planejar(d)            # O: cenários e teste controlado
         aud.auditar(d)             # conferência independente
-        crit.criticar(d)           # tentativa de refutaçêo
+        crit.criticar(d)           # tentativa de refutação
         d.prioridade = prioridade(d)
         if d.estado == "auditada" and d.acao_tipo in cfg["acoes_com_aprovacao"]:
             d.requer_aprovacao = True
@@ -58,7 +58,7 @@ def analisar(pasta_dados, saida, cfg=None, usar_llm: bool = False, log=print) ->
         if usar_llm:
             d.narrativa = narrar(d, cfg)
         mem.salvar(d, exec_id)
-        mem.registrar_evento(d.id, "analise", "ciclo", f"execuçêo {exec_id}")
+        mem.registrar_evento(d.id, "analise", "ciclo", f"execução {exec_id}")
         log(f"    {d.id:<16} {d.estado:<22} impacto {brl(d.impacto):>16}  confiança {d.confianca:.2f}")
 
     resultado = exportar(mem, saida, cfg, inv.periodo_txt)
@@ -79,7 +79,7 @@ def exportar(mem: Memoria, saida: Path, cfg: dict, periodo: str = "") -> dict:
         "metricas": mem.metricas(),
         "licoes": mem.licoes(),
         "eventos": mem.eventos(),
-        "aviso": "Estimativas nêo sêo resultados. Só o teste com grupo de controle mede o efeito incremental.",
+        "aviso": "Estimativas não são resultados. Só o teste com grupo de controle mede o efeito incremental.",
     }
     (saida / "descobertas.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1, default=str),
                                             encoding="utf-8")

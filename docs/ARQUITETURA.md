@@ -3,7 +3,7 @@
 ## O ciclo (LOOP-R)
 
 ```
-CSV (CRM, vendas, financeiro, operaçêo)
+CSV (CRM, vendas, financeiro, operação)
    │
    ▼
 Investigador ── Localizar ── 5 frentes, contas reproduzíveis
@@ -15,19 +15,19 @@ Cientista ───── Propor ───── hipótese + 3 agentes competind
 Experimentador ─ Operar ──── cenários + sorteio teste/controle + tamanho de amostra
    │
    ▼
-Auditor ─────── refaz as contas, confere alvos, evidência, período  → reprova o que nêo fecha
+Auditor ─────── refaz as contas, confere alvos, evidência, período  → reprova o que não fecha
    │
    ▼
-Crítico ─────── explicações alternativas, concentraçêo, amostra pequena → baixa a confiança
+Crítico ─────── explicações alternativas, concentração, amostra pequena → baixa a confiança
    │
    ▼
-Portêo humano ─ ações comerciais, preço, contrato, processo: só com nome de quem aprova
+Portão humano ─ ações comerciais, preço, contrato, processo: só com nome de quem aprova
    │
    ▼
-Teste real (grupo de teste recebe a açêo, controle nêo)
+Teste real (grupo de teste recebe a ação, controle não)
    │
    ▼
-Validador ───── Observar ─── incremental (teste − controle), p-valor, precisêo da previsêo
+Validador ───── Observar ─── incremental (teste − controle), p-valor, precisão da previsão
    │
    ▼
 Memória ─────── Reforçar ─── promove só o que o número confirmou; volta para o Cientista
@@ -37,14 +37,14 @@ Memória ─────── Reforçar ─── promove só o que o número c
 
 | Módulo | Papel |
 |---|---|
-| `bd/dados.py` | leitura e normalizaçêo dos CSVs, hash de cada arquivo |
+| `bd/dados.py` | leitura e normalização dos CSVs, hash de cada arquivo |
 | `bd/investigador.py` | as 8 buscas das 5 frentes |
-| `bd/cientista.py` | intervenções, competiçêo, avaliaçêo às cegas |
+| `bd/cientista.py` | intervenções, competição, avaliação às cegas |
 | `bd/experimentador.py` | cenários e plano de teste |
-| `bd/auditor.py` | reavaliaçêo segura das contas (sem `eval`) |
-| `bd/critico.py` | tentativa de refutaçêo |
-| `bd/governanca.py` | portêo humano |
-| `bd/validador.py` | teste z de duas proporções, contribuiçêo incremental |
+| `bd/auditor.py` | reavaliação segura das contas (sem `eval`) |
+| `bd/critico.py` | tentativa de refutação |
+| `bd/governanca.py` | portão humano |
+| `bd/validador.py` | teste z de duas proporções, contribuição incremental |
 | `bd/memoria.py` | SQLite: execuções, descobertas, eventos, lições |
 | `bd/relatorio.py`, `bd/servidor.py` | relatório HTML e painel local (127.0.0.1) |
 | `bd/llm.py` | narrativa opcional (Ollama local ou CLI pela assinatura) |
@@ -58,6 +58,6 @@ Memória ─────── Reforçar ─── promove só o que o número c
 
 ## Limites conhecidos
 
-- As conversões e a margem sêo premissas até o primeiro teste medir.
-- O teste z assume amostras independentes e conversêo binária; para receita com cauda longa, usar bootstrap.
-- Correlaçêo de compra (venda casada) nêo prova causa — por isso toda açêo passa por teste com controle.
+- As conversões e a margem são premissas até o primeiro teste medir.
+- O teste z assume amostras independentes e conversão binária; para receita com cauda longa, usar bootstrap.
+- Correlação de compra (venda casada) não prova causa — por isso toda ação passa por teste com controle.

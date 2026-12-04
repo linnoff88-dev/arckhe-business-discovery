@@ -1,6 +1,6 @@
 # ARCKHÉ Business Discovery
 
-[![ARCKHÉ Business Discovery](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-/guia/en/)
+[![ARCKHÉ Business Discovery](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/)](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ ARCKHÉ Business Discovery is an open program that reads your company spreadshee
 
 ## 📖 User guide
 
-Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-/guia/en/**
+Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-business-discovery/guia/en/**
 
 **A discovery lab for business management.** Six agents investigate company data, find opportunities the manager has not yet seen, propose hypotheses, plan tests with a control group, check the calculations, try to disprove their own conclusions, and save what they learn.
 

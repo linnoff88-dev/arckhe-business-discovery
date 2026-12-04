@@ -1,8 +1,8 @@
-"""Agente Auditor — confere dados, contas e fundamentaçêo.
+"""Agente Auditor — confere dados, contas e fundamentação.
 
 Quem fez a conta (Investigador) nunca é quem confere. O Auditor refaz cada
 cálculo a partir das entradas, verifica se os alvos existem nos dados e se a
-descoberta tem evidência e período. Reprova o que nêo fecha.
+descoberta tem evidência e período. Reprova o que não fecha.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def avaliar(expressao: str, entradas: dict[str, float]) -> float:
             return float(entradas[no.id])
         if isinstance(no, ast.Constant) and isinstance(no.value, (int, float)):
             return float(no.value)
-        raise ValueError(f"expressêo nêo permitida: {ast.dump(no)}")
+        raise ValueError(f"expressão não permitida: {ast.dump(no)}")
 
     return ev(ast.parse(expressao, mode="eval"))
 
@@ -50,10 +50,10 @@ class Auditor:
         try:
             refeito = round(avaliar(d.calculo.expressao, d.calculo.entradas), 2)
             if abs(refeito - d.calculo.resultado) > max(self.tol, abs(d.calculo.resultado) * 1e-6):
-                falhas.append(f"conta nêo fecha: refeita = {refeito}, declarada = {d.calculo.resultado}")
+                falhas.append(f"conta não fecha: refeita = {refeito}, declarada = {d.calculo.resultado}")
         except (ValueError, ZeroDivisionError) as e:
             refeito = None
-            falhas.append(f"conta nêo reproduzível: {e}")
+            falhas.append(f"conta não reproduzível: {e}")
         for k, v in d.calculo.entradas.items():
             if v is None or v < 0:
                 falhas.append(f"entrada inválida: {k} = {v}")
@@ -65,12 +65,12 @@ class Auditor:
             falhas.append("sem origem dos dados")
         for arq in d.origem_dados:
             if arq not in self.base.hashes:
-                avisos.append(f"{arq} nêo estava na pasta: parte da conta usa premissa")
+                avisos.append(f"{arq} não estava na pasta: parte da conta usa premissa")
         if d.acao_tipo == "contato_comercial" and d.alvo_ids:
             universo = self.ids_validos["propostas"] if d.id == "RP-PROPOSTAS" else self.ids_validos["clientes"]
             fantasmas = [a for a in d.alvo_ids if a not in universo]
             if fantasmas:
-                falhas.append(f"{len(fantasmas)} alvos nêo existem nos dados (ex.: {fantasmas[:3]})")
+                falhas.append(f"{len(fantasmas)} alvos não existem nos dados (ex.: {fantasmas[:3]})")
         if self.base.problemas:
             avisos.append(f"{len(self.base.problemas)} linhas com problema na leitura dos CSVs")
         d.auditoria = {

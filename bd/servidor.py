@@ -29,11 +29,11 @@ def servir(saida: str | Path, cfg: dict, porta: int = 8765):
                 return self._resp(200, (saida / "descobertas.json").read_bytes(), "application/json")
             if self.path in ("/", "/index.html"):
                 return self._resp(200, (saida / "relatorio.html").read_bytes(), "text/html; charset=utf-8")
-            self._resp(404, "nêo encontrado")
+            self._resp(404, "não encontrado")
 
         def do_POST(self):
             if self.path not in ("/api/aprovar", "/api/rejeitar"):
-                return self._resp(404, "nêo encontrado")
+                return self._resp(404, "não encontrado")
             try:
                 n = int(self.headers.get("Content-Length", "0"))
                 corpo = json.loads(self.rfile.read(n) or b"{}")

@@ -1,10 +1,10 @@
 """Raciocínio em linguagem natural — opcional e sem API paga.
 
-O motor da plataforma (contas, auditoria, validaçêo) nêo usa modelo nenhum.
+O motor da plataforma (contas, auditoria, validação) não usa modelo nenhum.
 O modelo só escreve um parágrafo explicando a descoberta para o gestor.
 
 Provedores:
-  nenhum      (padrêo) — nêo chama nada
+  nenhum      (padrão) — não chama nada
   ollama      — modelo local em http://localhost:11434 (ex.: qwen3:30b)
   claude-cli  — `claude -p` pela sua assinatura do Claude Code
   codex-cli   — `codex exec` pela sua assinatura do ChatGPT
@@ -26,7 +26,7 @@ def prompt(d: Descoberta) -> str:
     return (
         "Você é o Cientista de uma equipe de análise de negócios. Explique em até 4 frases, em português "
         "simples, para o dono da empresa: o que foi encontrado, por que pode estar acontecendo, o que testar "
-        "e o que pode dar errado. Nêo invente números além destes.\n\n"
+        "e o que pode dar errado. Não invente números além destes.\n\n"
         f"Frente: {d.frente}\nAchado: {d.titulo}\nResumo: {d.resumo}\n"
         f"Conta: {d.calculo.formula} = {d.calculo.resultado}\n"
         f"Premissas: {'; '.join(d.premissas)}\nRiscos: {'; '.join(d.riscos)}\n"

@@ -1,6 +1,6 @@
 # ARCKHÉ AI Business Discovery
 
-[![ARCKHÉ AI Business Discovery](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-business-discovery/guia/)
+[![ARCKHÉ AI Business Discovery](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ O ARCKHÉ AI Business Discovery é um programa aberto que lê as planilhas da su
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-arckhe-business-discovery/arckhe-business-discovery/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-business-discovery/guia/**
 
 **Laboratório de descobertas para gestão de negócios.** Seis agentes investigam os dados da empresa, encontram oportunidades que o gestor ainda não viu, propõem hipóteses, planejam testes com grupo de controle, conferem as contas, tentam derrubar as próprias conclusões e guardam o que foi aprendido.
 

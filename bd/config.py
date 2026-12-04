@@ -1,6 +1,6 @@
 """Parâmetros da análise. Tudo pode ser trocado por um config.json na pasta de dados.
 
-Os valores marcados como PREMISSA nêo vêm dos dados: sêo suposições do gestor,
+Os valores marcados como PREMISSA não vêm dos dados: são suposições do gestor,
 aparecem no relatório e precisam ser confirmadas por teste.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ from pathlib import Path
 
 PADRAO = {
     "data_referencia": None,            # None = maior data encontrada em vendas.csv
-    "margem_contribuicao": 0.30,        # PREMISSA quando nêo há custo por produto
+    "margem_contribuicao": 0.30,        # PREMISSA quando não há custo por produto
     "conversao_reativacao": 0.20,       # PREMISSA: taxa de retorno esperada da campanha
     "conversao_proposta": 0.25,         # PREMISSA: chance de fechar proposta esquecida
     "prob_churn_em_risco": 0.35,        # PREMISSA: chance de perder um cliente em risco
@@ -24,7 +24,7 @@ PADRAO = {
     "lift_minimo_par": 1.5,             # produtos comprados juntos acima do acaso
     "custo_contato_cliente": 25.0,      # PREMISSA: custo por cliente abordado
     "alfa_validacao": 0.05,
-    # Portêo de governança: tipos de açêo que só andam com aprovaçêo humana
+    # Portão de governança: tipos de ação que só andam com aprovação humana
     "acoes_com_aprovacao": ["contato_comercial", "desconto", "preco", "contrato", "processo"],
     "llm": {"provedor": "nenhum", "modelo": "qwen3:30b"},
 }
