@@ -1,4 +1,4 @@
--- INEMA Business Discovery — esquema para Postgres/Supabase (fase 2)
+-- ARCKHÉ Business Discovery — esquema para Postgres/Supabase (fase 2)
 -- Espelha a memória SQLite local (bd/memoria.py). Ative RLS antes de expor ao navegador.
 
 create table if not exists bd_execucoes (

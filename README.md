@@ -1,16 +1,16 @@
-# INEMA Business Discovery
+# ARCKHÉ AI Business Discovery
 
-[![INEMA Business Discovery](guia/assets/banner.jpg)](https://inematds.github.io/inema-business-discovery/guia/)
+[![ARCKHÉ AI Business Discovery](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
-O INEMA Business Discovery é um programa aberto que lê as planilhas da sua empresa (vendas, clientes, propostas, despesas e operação) e aponta oportunidades: clientes que pararam de comprar, despesas que subiram demais, retrabalho, vendas que poderiam acontecer. Serve para o dono ou gestor de uma pequena ou média empresa que quer decidir com prova, não com palpite. Cada achado vem com a conta, o grau de confiança e um teste para confirmar. Para usar, basta Python 3 e as planilhas exportadas em CSV.
+O ARCKHÉ AI Business Discovery é um programa aberto que lê as planilhas da sua empresa (vendas, clientes, propostas, despesas e operação) e aponta oportunidades: clientes que pararam de comprar, despesas que subiram demais, retrabalho, vendas que poderiam acontecer. Serve para o dono ou gestor de uma pequena ou média empresa que quer decidir com prova, não com palpite. Cada achado vem com a conta, o grau de confiança e um teste para confirmar. Para usar, basta Python 3 e as planilhas exportadas em CSV.
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/inema-business-discovery/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-business-discovery/guia/**
 
 **Laboratório de descobertas para gestão de negócios.** Seis agentes investigam os dados da empresa, encontram oportunidades que o gestor ainda não viu, propõem hipóteses, planejam testes com grupo de controle, conferem as contas, tentam derrubar as próprias conclusões e guardam o que foi aprendido.
 
@@ -20,7 +20,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/inema-busi
 ## Em 1 minuto
 
 ```bash
-git clone https://github.com/inematds/inema-business-discovery
+git clone https://github.com/linnoff88-dev/arckhe-business-discovery
 cd inema-business-discovery
 python3 -m bd demo                       # empresa FICTÍCIA, ciclo completo
 python3 -m bd servir --saida saida-demo  # painel em http://127.0.0.1:8765

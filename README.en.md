@@ -1,16 +1,16 @@
-# INEMA Business Discovery
+# ARCKHÉ AI Business Discovery
 
-[![INEMA Business Discovery](guia/assets/banner-en.jpg)](https://inematds.github.io/inema-business-discovery/guia/en/)
+[![ARCKHÉ AI Business Discovery](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-business-discovery/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
-INEMA Business Discovery is an open program that reads your company spreadsheets (sales, customers, proposals, expenses, and operations) and points out opportunities: customers who stopped buying, expenses that rose too much, rework, and sales that could have happened. It is for small and medium sized business owners or managers who want to make decisions based on evidence, not guesswork. Each finding includes the calculation, confidence level, and a test to confirm it. All you need is Python 3 and spreadsheets exported as CSV files.
+ARCKHÉ AI Business Discovery is an open program that reads your company spreadsheets (sales, customers, proposals, expenses, and operations) and points out opportunities: customers who stopped buying, expenses that rose too much, rework, and sales that could have happened. It is for small and medium sized business owners or managers who want to make decisions based on evidence, not guesswork. Each finding includes the calculation, confidence level, and a test to confirm it. All you need is Python 3 and spreadsheets exported as CSV files.
 
 ## 📖 User guide
 
-Full guide (landing page + step-by-step instructions): **https://inematds.github.io/inema-business-discovery/guia/en/**
+Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-business-discovery/guia/en/**
 
 **A discovery lab for business management.** Six agents investigate company data, find opportunities the manager has not yet seen, propose hypotheses, plan tests with a control group, check the calculations, try to disprove their own conclusions, and save what they learn.
 
@@ -19,7 +19,7 @@ Full guide (landing page + step-by-step instructions): **https://inematds.github
 ## In 1 minute
 
 ```bash
-git clone https://github.com/inematds/inema-business-discovery
+git clone https://github.com/linnoff88-dev/arckhe-business-discovery
 cd inema-business-discovery
 python3 -m bd demo                       # FICTITIOUS company, full cycle
 python3 -m bd servir --saida saida-demo  # dashboard at http://127.0.0.1:8765

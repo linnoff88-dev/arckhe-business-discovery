@@ -1,5 +1,5 @@
 {
-  "name": "INEMA Business Discovery — ciclo semanal",
+  "name": "ARCKHÉ AI Business Discovery — ciclo semanal",
   "nodes": [
     {
       "parameters": {"rule": {"interval": [{"field": "weeks", "triggerAtDay": [1], "triggerAtHour": 7}]}},

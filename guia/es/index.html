@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INEMA Business Discovery — agentes que descubren y validan oportunidades de negocio</title>
+<title>ARCKHÉ AI Business Discovery — agentes que descubren y validan oportunidades de negocio</title>
 <meta name="description" content="Plataforma abierta con 6 agentes de IA que investigan los datos de la empresa, proponen hipótesis, prueban con grupo de control, auditan las cuentas y guardan lo que funcionó. Ciclo LOOP-R.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/inema-business-discovery/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/inema-business-discovery/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/inema-business-discovery/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-business-discovery/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-business-discovery/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-business-discovery/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -39,8 +40,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .arckhe{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .arckhe:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -107,9 +108,7 @@
   <a class="brand" href="#top"><span class="emoji">🔎</span> Business Discovery</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">Qué es</a>
@@ -119,7 +118,7 @@
     <a class="sec" href="#roadmap">Hoja de ruta</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/inema-business-discovery" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-business-discovery" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -132,16 +131,16 @@
       <p class="lead">Seis agentes buscan dónde la empresa pierde dinero, prueban la solución con un grupo de control y solo guardan lo que los números confirmaron. Lo ejecutas cuando quieras, por ejemplo cada lunes.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/inematds/inema-business-discovery" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-business-discovery" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner de INEMA Business Discovery: descubrimiento continuo con agentes de IA"></figure>
+    <figure><img src="../assets/banner-es.jpg" alt="Banner de ARCKHÉ AI Business Discovery: descubrimiento continuo con agentes de IA"></figure>
   </div>
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">En resumen</span>
-  <p>INEMA Business Discovery es un programa abierto que lee las planillas de tu empresa (ventas, clientes, propuestas, gastos y operación) y señala oportunidades: clientes que dejaron de comprar, gastos que subieron demasiado, retrabajo, ventas que podrían concretarse. Sirve al dueño o gerente de una pequeña o mediana empresa que quiere decidir con pruebas, no con corazonadas. Cada hallazgo viene con la cuenta, el grado de confianza y una prueba para confirmarlo. Para usarlo, basta con Python 3 y las planillas exportadas en CSV.</p>
+  <p>ARCKHÉ AI Business Discovery es un programa abierto que lee las planillas de tu empresa (ventas, clientes, propuestas, gastos y operación) y señala oportunidades: clientes que dejaron de comprar, gastos que subieron demasiado, retrabajo, ventas que podrían concretarse. Sirve al dueño o gerente de una pequeña o mediana empresa que quiere decidir con pruebas, no con corazonadas. Cada hallazgo viene con la cuenta, el grado de confianza y una prueba para confirmarlo. Para usarlo, basta con Python 3 y las planillas exportadas en CSV.</p>
 </div></section>
 
 <section id="oque"><div class="wrap">
@@ -159,7 +158,7 @@
 <section id="fluxo"><div class="wrap">
   <span class="chip">Cómo funciona</span>
   <h2>El ciclo LOOP-R aplicado a la gestión</h2>
-  <p class="sub">LOOP-R es el framework abierto de INEMA para agentes que se verifican a sí mismos: Localizar, Operar, Observar, Proponer y Reforzar. Aquí cada letra tiene un agente responsable.</p>
+  <p class="sub">LOOP-R es el framework abierto de ARCKHÉ AI para agentes que se verifican a sí mismos: Localizar, Operar, Observar, Proponer y Reforzar. Aquí cada letra tiene un agente responsable.</p>
   <div class="flow">
     <span>Tus CSV</span><span class="arr">→</span>
     <span>Investigador · Localizar</span><span class="arr">→</span>
@@ -203,8 +202,8 @@ produto_id, valor
 
   <div class="step"><div class="b">1</div><div>
     <h3>Descarga y ejecuta la demostración</h3>
-    <p>Genera una empresa inventada y ejecuta el ciclo completo: análisis, aprobación, prueba simulada y validación. Sin git, descarga el <a href="https://github.com/inematds/inema-business-discovery/archive/refs/heads/main.zip">ZIP del proyecto</a>, descomprímelo y abre la terminal en la carpeta. En Windows, abre la carpeta en el Explorador, haz clic derecho y elige "Abrir en Terminal".</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/inema-business-discovery</span>
+    <p>Genera una empresa inventada y ejecuta el ciclo completo: análisis, aprobación, prueba simulada y validación. Sin git, descarga el <a href="https://github.com/linnoff88-dev/arckhe-business-discovery/archive/refs/heads/main.zip">ZIP del proyecto</a>, descomprímelo y abre la terminal en la carpeta. En Windows, abre la carpeta en el Explorador, haz clic derecho y elige "Abrir en Terminal".</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-business-discovery</span>
 <span class="k">cd</span> inema-business-discovery
 <span class="k">python3 -m bd demo</span>   <span class="c"># 8 descubrimientos en los 5 frentes</span></pre>
   </div></div>
@@ -219,7 +218,7 @@ produto_id, valor
 
   <div class="step"><div class="b">3</div><div>
     <h3>Prepara tus datos</h3>
-    <p>Pon los CSV en una carpeta. Solo <code>vendas.csv</code> es obligatorio; las columnas de cada archivo están en la <a href="https://github.com/inematds/inema-business-discovery/blob/main/README.es.md#usar-con-tus-datos">tabla del README</a>. Se aceptan el separador <code>;</code> o <code>,</code> y valores como <code>1.234,56</code>. Escribe tus supuestos en el <code>config.json</code>; lo que no pongas usa el valor predeterminado.</p>
+    <p>Pon los CSV en una carpeta. Solo <code>vendas.csv</code> es obligatorio; las columnas de cada archivo están en la <a href="https://github.com/linnoff88-dev/arckhe-business-discovery/blob/main/README.es.md#usar-con-tus-datos">tabla del README</a>. Se aceptan el separador <code>;</code> o <code>,</code> y valores como <code>1.234,56</code>. Escribe tus supuestos en el <code>config.json</code>; lo que no pongas usa el valor predeterminado.</p>
     <p><b>Importante:</b> los nombres de archivos, de columnas y las claves del config deben quedar en portugués tal como aparecen (<code>vendas.csv</code>, <code>cliente_id</code>, <code>valor</code>, <code>margem_contribuicao</code>…), porque es lo que la herramienta lee.</p>
 <pre><span class="c"># mi-empresa/config.json  (ejemplo)</span>
 {
@@ -283,9 +282,9 @@ C0001,controle,0,0</pre>
 <footer>
   <div class="wrap">
     <div class="pill">Python 3</div><div class="pill">SQLite</div><div class="pill">LOOP-R</div><div class="pill">MIT</div>
-    <p style="margin-top:18px">INEMA Business Discovery · código abierto ·
-      <a href="https://github.com/inematds/inema-business-discovery">inematds/inema-business-discovery</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+    <p style="margin-top:18px">ARCKHÉ AI Business Discovery · código abierto ·
+      <a href="https://github.com/linnoff88-dev/arckhe-business-discovery">linnoff88-dev/inema-business-discovery</a> ·
+      <a href="https://arckhe">ARCKHÉ AI</a></p>
   </div>
 </footer>
 
