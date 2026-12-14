@@ -20,7 +20,7 @@ Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.g
 
 ```bash
 git clone https://github.com/linnoff88-dev/arckhe-business-discovery
-cd inema-business-discovery
+cd arckhe-business-discovery
 python3 -m bd demo                       # FICTITIOUS company, full cycle
 python3 -m bd servir --saida saida-demo  # dashboard at http://127.0.0.1:8765
 ```

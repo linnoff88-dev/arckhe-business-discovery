@@ -21,7 +21,7 @@ Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckh
 
 ```bash
 git clone https://github.com/linnoff88-dev/arckhe-business-discovery
-cd inema-business-discovery
+cd arckhe-business-discovery
 python3 -m bd demo                       # empresa FICTÍCIA, ciclo completo
 python3 -m bd servir --saida saida-demo  # painel em http://127.0.0.1:8765
 ```

@@ -1,4 +1,4 @@
-# CLAUDE.md — inema-business-discovery
+# CLAUDE.md — arckhe-business-discovery
 
 Plataforma ARCKHÉ AI Business Discovery: 6 agentes (Investigador, Cientista, Experimentador, Auditor, Crítico, Memória) + Validador, ciclo LOOP-R, sobre CSVs. Python puro, sem dependências.
 
